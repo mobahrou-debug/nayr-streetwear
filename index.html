@@ -524,24 +524,30 @@ document.getElementById("order-form").addEventListener("submit", e => {
 
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
-  const message =
-`🛍️ طلب جديد - NAYR STREETWEAR
+const orderData = {
+  name: name,
+  phone: phone,
+  address: city + " - " + address,
+  product: items + (notes ? "\nNotes: " + notes : ""),
+  size: "",
+  price: total
+};
 
-👤 الاسم: ${name}
-📞 الهاتف: ${phone}
-📍 المدينة: ${city}
-🏠 العنوان: ${address}
+fetch("https://script.google.com/macros/s/AKfycbwl-zdoZmjbTBdaaQuTfGFUelbFvD1TwXlcG6y7352hVLdZ9zjxGMwRt0e85OaWAzdZnA/exec", {
+  method: "POST",
+  mode: "no-cors",
+  headers: {
+    "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify(orderData)
+})
+.then(() => {
+  alert("Merci ! Votre commande a été envoyée.");
+})
+.catch(() => {
+  alert("Une erreur est survenue. Veuillez réessayer.");
+});
 
-👕 المنتجات:
-${items}
-
-💰 المجموع: ${total} MAD
-
-📝 ملاحظات: ${notes}`;
-
-  const url = "https://wa.me/212617499577?text=" + encodeURIComponent(message);
-
-  window.open(url, "_blank");
 });
 renderProducts();renderCart();
 </script>
