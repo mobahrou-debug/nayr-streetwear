@@ -532,12 +532,24 @@ const orderData = {
   size: "",
   price: total
 };
-fetch("https://script.google.com/macros/s/AKfycbyS2EH3vEIVEFHjGcc9nSepFb9-KiEJB3ne0a4iSxW3t_VZhLDM07SOT5DbevOm2xj79g/exec", {
-  method: "POST",
-  mode: "no-cors",
-  headers: {
-    "Content-Type": "text/plain;charset=utf-8"
-  },
+const sendForm = document.createElement("form");
+sendForm.method = "POST";
+sendForm.action = "https://script.google.com/macros/s/AKfycbyS2EH3vEIVEFHjGcc9nSepFb9-KiEJB3ne0a4iSxW3t_VZhLDM07SOT5DbevOm2xj79g/exec";
+sendForm.target = "nayr-frame";
+
+Object.entries(orderData).forEach(([key, value]) => {
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = key;
+  input.value = value;
+  sendForm.appendChild(input);
+});
+
+document.body.appendChild(sendForm);
+sendForm.submit();
+sendForm.remove();
+
+alert("Merci ! Votre commande a été envoyée.");
   body: JSON.stringify(orderData)
 })
 .then(() => {
