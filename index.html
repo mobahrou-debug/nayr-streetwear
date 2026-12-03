@@ -524,41 +524,24 @@ document.getElementById("order-form").addEventListener("submit", e => {
 
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
-const orderData = {
-  name: name,
-  phone: phone,
-  address: city + " - " + address,
-  product: items + (notes ? "\nNotes: " + notes : ""),
-  size: "",
-  price: total
-};
-const sendForm = document.createElement("form");
-sendForm.method = "POST";
-sendForm.action = "https://script.google.com/macros/s/AKfycbyS2EH3vEIVEFHjGcc9nSepFb9-KiEJB3ne0a4iSxW3t_VZhLDM07SOT5DbevOm2xj79g/exec";
-sendForm.target = "nayr-frame";
+  const message =
+`🛍️ طلب جديد - NAYR STREETWEAR
 
-Object.entries(orderData).forEach(([key, value]) => {
-  const input = document.createElement("input");
-  input.type = "hidden";
-  input.name = key;
-  input.value = value;
-  sendForm.appendChild(input);
-});
+👤 الاسم: ${name}
+📞 الهاتف: ${phone}
+📍 المدينة: ${city}
+🏠 العنوان: ${address}
 
-document.body.appendChild(sendForm);
-sendForm.submit();
-sendForm.remove();
+👕 المنتجات:
+${items}
 
-alert("Merci ! Votre commande a été envoyée.");
-  body: JSON.stringify(orderData)
-})
-.then(() => {
-  alert("Merci ! Votre commande a été envoyée.");
-})
-.catch(() => {
-  alert("Une erreur est survenue. Veuillez réessayer.");
-});
+💰 المجموع: ${total} MAD
 
+📝 ملاحظات: ${notes}`;
+
+  const url = "https://wa.me/212617499577?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
 });
 renderProducts();renderCart();
 </script>
@@ -603,5 +586,4 @@ renderProducts();renderCart();
   </a>
 </div>
 </body>
-  <iframe name="nayr-frame" style="display:none;"></iframe>
 </html>
